@@ -1,0 +1,6 @@
+{
+  "name": "Velo",
+  "description": "Fast messaging and 24-hour temporary stories combining instant chats, disappearing snaps, and live story updates.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

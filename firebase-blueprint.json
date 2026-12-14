@@ -1,0 +1,662 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public contact directory profile without PII for discovering users and rendering chat headers and story avatars.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "veloId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "isDiscoverable": {
+          "type": "boolean"
+        },
+        "isOnline": {
+          "type": "boolean"
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "handle",
+        "photoURL",
+        "bio",
+        "isDiscoverable",
+        "isOnline",
+        "lastSeenAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Owner-only and admin-auditable private user account document isolating PII and quick-reply preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "veloId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "quickReplies": {
+          "type": "array",
+          "description": "Up to 6 personalized one-tap quick replies"
+        },
+        "seededStarter": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "quickReplies",
+        "seededStarter",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EmailDirectory": {
+      "title": "EmailDirectory",
+      "description": "Privacy-preserving exact-match lookup index keyed by SHA-256 hash of user Gmail without storing raw email.",
+      "type": "object",
+      "properties": {
+        "emailHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "veloId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^[A-Za-z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "isDiscoverable": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "emailHash",
+        "uid",
+        "veloId",
+        "displayName",
+        "handle",
+        "photoURL",
+        "isDiscoverable",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct 1:1 or starter showcase messaging thread metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["direct", "showcase"]
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Bounded 1..2 participant UIDs"
+        },
+        "peerTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "peerAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "peerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "lastMessageKind": {
+          "type": "string",
+          "enum": ["text", "snap", "image", "voice", "story_reply", "call"]
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastMessageRead": {
+          "type": "boolean"
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "streakCount": {
+          "type": "integer"
+        },
+        "pinnedBy": {
+          "type": "array",
+          "description": "Bounded 0..2 UIDs who pinned this chat"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "participantIds",
+        "peerTitle",
+        "peerAvatar",
+        "peerUid",
+        "lastMessageText",
+        "lastMessageKind",
+        "lastMessageSenderId",
+        "lastMessageRead",
+        "lastMessageAt",
+        "streakCount",
+        "pinnedBy",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message, ephemeral snap, voice note, or story reply inside a chat thread.",
+      "type": "object",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["text", "snap", "image", "voice", "story_reply", "call"]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "snapDurationSec": {
+          "type": "integer"
+        },
+        "snapState": {
+          "type": "string",
+          "enum": ["none", "unopened", "opened"]
+        },
+        "replyToId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "replyToText": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "replyToSender": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "reaction": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "voiceDurationSec": {
+          "type": "integer"
+        },
+        "readByPeer": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "chatId",
+        "senderId",
+        "senderName",
+        "kind",
+        "text",
+        "mediaUrl",
+        "snapDurationSec",
+        "snapState",
+        "replyToId",
+        "replyToText",
+        "replyToSender",
+        "reaction",
+        "voiceDurationSec",
+        "readByPeer",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TempStory": {
+      "title": "TempStory",
+      "description": "24-hour temporary story update with photo or stylized gradient backdrop.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "authorAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "bgGradient": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["friends"]
+        },
+        "isShowcase": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "authorName",
+        "authorAvatar",
+        "caption",
+        "mediaUrl",
+        "bgGradient",
+        "visibility",
+        "isShowcase",
+        "createdAt",
+        "updatedAt",
+        "expiresAt"
+      ]
+    },
+    "StoryView": {
+      "title": "StoryView",
+      "description": "Viewer receipt and optional emoji reaction on a temporary story.",
+      "type": "object",
+      "properties": {
+        "storyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "viewerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "viewerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "viewerAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "reaction": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "viewedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "storyId",
+        "viewerId",
+        "viewerName",
+        "viewerAvatar",
+        "reaction",
+        "viewedAt"
+      ]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "Real-time 1:1 WebRTC voice or video call signaling session and call history record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "callerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "callerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "callerAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "calleeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "calleeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "calleeAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Bounded 2 participant UIDs [callerId, calleeId]"
+        },
+        "callType": {
+          "type": "string",
+          "enum": ["audio", "video"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ringing", "connected", "ended", "declined", "missed"]
+        },
+        "offerSdp": {
+          "type": "string",
+          "maxLength": 24000
+        },
+        "answerSdp": {
+          "type": "string",
+          "maxLength": 24000
+        },
+        "durationSec": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "chatId",
+        "callerId",
+        "callerName",
+        "callerAvatar",
+        "calleeId",
+        "calleeName",
+        "calleeAvatar",
+        "participantIds",
+        "callType",
+        "status",
+        "offerSdp",
+        "answerSdp",
+        "durationSec",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IceCandidate": {
+      "title": "IceCandidate",
+      "description": "WebRTC ICE candidate exchanged between caller and callee during call setup.",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "candidate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "sdpMid": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "sdpMLineIndex": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "senderId",
+        "candidate",
+        "sdpMid",
+        "sdpMLineIndex",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public non-PII contact profile directory."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Strictly owner-only and admin-auditable private PII and quick-reply settings."
+    },
+    "/email_directory/{emailHash}": {
+      "schema": { "$ref": "#/entities/EmailDirectory" },
+      "description": "Exact-match Gmail SHA-256 lookup index without exposing raw emails."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Direct messaging and showcase thread metadata."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages, ephemeral snaps, and story replies inside a chat thread."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/TempStory" },
+      "description": "24-hour temporary story updates."
+    },
+    "/stories/{storyId}/views/{viewerId}": {
+      "schema": { "$ref": "#/entities/StoryView" },
+      "description": "Story view receipts and reactions."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "Live WebRTC voice/video call signaling sessions and call log records."
+    },
+    "/calls/{callId}/callerCandidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidate" },
+      "description": "Caller ICE candidates for a live call session."
+    },
+    "/calls/{callId}/calleeCandidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidate" },
+      "description": "Callee ICE candidates for a live call session."
+    }
+  }
+}
